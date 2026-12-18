@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickNotes — Capture your thoughts</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+        </div>
+        <div>
+          <h1>QuickNotes</h1>
+          <p class="tagline">Capture your thoughts. Keep them organized.</p>
+        </div>
+      </div>
+      <div id="api-status" class="status-pill status-connecting" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-label">Connecting...</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="composer-card" aria-labelledby="composer-heading">
+        <div class="section-header">
+          <h2 id="composer-heading">Create a Note</h2>
+        </div>
+
+        <form id="note-form" novalidate>
+          <label for="note-text" class="sr-only">Note content</label>
+          <textarea
+            id="note-text"
+            name="text"
+            rows="4"
+            maxlength="1000"
+            placeholder="Write a quick thought, task, or reminder..."
+          ></textarea>
+
+          <div class="composer-footer">
+            <div class="composer-meta">
+              <span id="char-count" class="char-count">0 / 1000</span>
+              <span class="shortcut-hint">Ctrl+Enter to save</span>
+            </div>
+            <button type="submit" id="save" class="save-btn">Save Note</button>
+          </div>
+
+          <p id="message" class="feedback" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+
+      <section class="notes-section" aria-labelledby="notes-heading">
+        <div class="section-header notes-header">
+          <h2 id="notes-heading">Your Notes</h2>
+          <span id="notes-count" class="count-badge">0 notes</span>
+        </div>
+
+        <div id="loading-state" class="state-card" role="status">
+          Loading notes...
+        </div>
+
+        <div id="empty" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+          </div>
+          <h3>No notes yet</h3>
+          <p>Write your first note above and click Save Note to keep it stored safely.</p>
+        </div>
+
+        <ul id="notes" class="notes-list" aria-live="polite"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

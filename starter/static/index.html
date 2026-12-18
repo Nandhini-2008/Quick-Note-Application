@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Notes</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <h1>Quick Notes</h1>
+  <form id="note-form" novalidate>
+    <label for="note-text">New note</label>
+    <textarea id="note-text" rows="3" maxlength="1000" placeholder="Write something..."></textarea>
+    <button type="submit" id="save">Save</button>
+    <p id="message" role="status"></p>
+  </form>
+  <h2>Saved notes</h2>
+  <p id="empty" class="muted">No notes yet.</p>
+  <ul id="notes"></ul>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
